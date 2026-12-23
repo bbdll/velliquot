@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Velliquot</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 fill=%22%23000%22/%3E%3Cpath d=%22M5 19v-6M12 19V8M19 19V4%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="header">
+        <div class="brand">
+          <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 18V12"></path>
+            <path d="M12 18V8"></path>
+            <path d="M20 18V4"></path>
+          </svg>
+          <h1>Velliquot</h1>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="text-btn" id="btn-history">History</button>
+          <button type="button" class="text-btn" id="btn-favorites">Favorites</button>
+          <button type="button" class="text-btn" id="btn-custom">Custom units</button>
+          <div class="precision-wrap">
+            <button type="button" class="text-btn" id="btn-precision" aria-haspopup="true" aria-expanded="false">Precision · Auto</button>
+            <div class="menu" id="precision-menu" hidden>
+              <label class="menu-choice">
+                <input type="radio" name="precision-mode" value="auto" checked>
+                Auto
+              </label>
+              <label class="menu-choice">
+                <input type="radio" name="precision-mode" value="decimals">
+                Decimal places
+              </label>
+              <label class="menu-choice">
+                <input type="radio" name="precision-mode" value="sig">
+                Significant figures
+              </label>
+              <label class="menu-field" id="precision-field" hidden>
+                <span id="precision-field-label">Places</span>
+                <input type="number" id="precision-value" min="0" max="10" value="2">
+              </label>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="quantity-panel" aria-labelledby="quantity-label">
+        <div class="quantity-meta">
+          <span id="quantity-label">Quantity</span>
+          <span id="detected-category">Length</span>
+        </div>
+        <div class="quantity-row">
+          <div class="quantity-field">
+            <div class="quantity-overlay" id="quantity-overlay" aria-hidden="true"></div>
+            <input
+              id="quantity"
+              type="text"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              placeholder="Enter a quantity, like 5 ft 11 in"
+              aria-describedby="status"
+            >
+          </div>
+          <button type="button" class="icon-btn" id="btn-clear" aria-label="Clear" title="Clear">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"></path></svg>
+          </button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite">Choose an example or type a number and unit.</p>
+      </section>
+
+      <div class="work">
+        <nav class="panel categories" aria-label="Categories">
+          <div class="panel-title">Categories</div>
+          <div class="panel-body" id="category-list"></div>
+        </nav>
+
+        <section class="panel results" aria-labelledby="results-title">
+          <div class="panel-title results-title">
+            <h2 id="results-title">Length · 16 units</h2>
+            <div class="results-tools">
+              <button type="button" class="text-btn" id="btn-rates" hidden>Edit rates</button>
+              <input id="find-unit" class="search" type="search" placeholder="Find unit" aria-label="Find unit">
+            </div>
+          </div>
+          <p class="note" id="category-note" hidden></p>
+          <div class="example-strip" id="example-strip">
+            <button type="button" class="example" data-example="5 ft 11 in">5 ft 11 in</button>
+            <button type="button" class="example" data-example="3 1/2 cups">3 1/2 cups</button>
+            <button type="button" class="example" data-example="72 F">72 F</button>
+            <button type="button" class="example" data-example="12*3.5 cm">12*3.5 cm</button>
+          </div>
+          <div class="which-unit" id="which-unit" hidden></div>
+          <div class="panel-body" id="results-body">
+            <div class="empty-search" id="empty-search" hidden>
+              <p>No matching units</p>
+              <button type="button" class="text-btn" id="btn-clear-search">Clear search</button>
+            </div>
+            <div class="grid" id="results-grid" role="grid" aria-label="Conversion results"></div>
+          </div>
+        </section>
+
+        <aside class="panel sheet" aria-labelledby="sheet-title">
+          <div class="panel-title">
+            <h2 id="sheet-title">Pinned sheet</h2>
+            <span id="pin-count">0</span>
+          </div>
+          <div class="panel-body" id="pin-list">
+            <p class="empty-copy" id="pin-empty">Pin a result to compare it with your next conversion.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="drawer-root" id="drawer-root" hidden>
+      <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+        <div class="drawer-title">
+          <h2 id="drawer-title">History</h2>
+          <button type="button" class="text-btn" id="drawer-close">Close</button>
+        </div>
+        <div class="drawer-body" id="drawer-body"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <p class="storage-note" id="storage-note" hidden>Changes last until you close this tab.</p>
+
+    <script type="module" src="js/ui.js"></script>
+  </body>
+</html>
